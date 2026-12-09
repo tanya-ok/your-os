@@ -25,7 +25,7 @@ test('page fields contain text only for irregular script, style and comment form
     </head><body></body></html>`,
     { url: 'https://example.org/book' }
   );
-  assert.equal(metadata.title, 'Plain <b>Title</b>'.replace(/<[^>]+>/g, ''));
+  assert.equal(metadata.title, 'Plain Title');
   assert.equal(metadata.author, 'An Author');
   assert.equal(metadata.description, 'Text kept');
   for (const value of [metadata.title, metadata.author, metadata.description])
