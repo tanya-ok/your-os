@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { stripMarkup } from '../lib/html-text.js';
 import { PHASE_ORDER } from '../src/environment/day-phase.js';
 import { NAV_GROUPS } from '../src/navigation.js';
 
@@ -50,11 +51,7 @@ const PAGES = [
   'library',
   'work',
 ];
-const stripTags = (text) =>
-  text
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+const stripTags = (text) => stripMarkup(text).replace(/\s+/g, ' ').trim();
 function attributes(tag) {
   return Object.fromEntries(
     [...tag.matchAll(/([a-zA-Z][\w-]*)(?:="([^"]*)")?/g)].map((match) => [match[1], match[2] ?? ''])

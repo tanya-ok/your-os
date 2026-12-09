@@ -67,5 +67,5 @@ test('the bundled title card is original SVG, not the unlicensed publisher cover
   assert.match(text, /<svg/);
   assert.match(text, /Independent title card/);
   assert.match(text, /A Dictionary/);
-  assert.doesNotMatch(text, /<script|<image|https?:\/\/(?!www.w3.org)/);
+  assert.doesNotMatch(text, /<script|<image|https?:\/\/(?!www\.w3\.org\/)/);
 });

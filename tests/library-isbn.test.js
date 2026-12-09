@@ -27,7 +27,7 @@ test('ISBN catalog lookup is scoped, attributed and preserves fallback bibliogra
     {
       fetchISBNJSON: async (url) => {
         urls.push(url);
-        if (url.includes('openlibrary.org'))
+        if (new URL(url).hostname === 'openlibrary.org')
           return {
             'ISBN:9780191816802': {
               title: 'A Dictionary of Logic',
@@ -56,7 +56,7 @@ test('ISBN catalog lookup is scoped, attributed and preserves fallback bibliogra
   assert.equal(result.metadata.isbn, '9780191816802');
   assert.equal(result.metadata.description, 'Over 450 entries on logic.');
   assert.deepEqual(result.metadata.genres, ['Philosophy']);
-  assert.match(result.metadata.sourceUrl, /^https:\/\/www.googleapis.com/);
+  assert.match(result.metadata.sourceUrl, /^https:\/\/www\.googleapis\.com\//);
   assert.equal(urls.length, 2);
   assert.ok(urls.every((url) => url.includes('9780191816802') && !url.includes('note')));
   await assert.rejects(
