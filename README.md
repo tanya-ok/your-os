@@ -71,7 +71,7 @@ pnpm test
 pnpm run smoke
 ```
 
-`pnpm run watch` rebuilds the UI; `pnpm run dev` restarts the local server when source files change. No global runtime or background service is installed. Read [AGENTS.md](AGENTS.md). See [verification](docs/verification.md), [portable prompts](prompts/00-start.md) and the first [lighting article draft](docs/articles/01-adaptive-lighting.md).
+`pnpm run watch` rebuilds the UI; `pnpm run dev` restarts the local server when source files change. No global runtime or background service is installed. Read [AGENTS.md](AGENTS.md). See [verification](docs/verification.md) and [portable prompts](prompts/00-start.md).
 
 Use **⌘K / Ctrl K** for quick note/task capture, **⌘⇧K / Ctrl Shift K** to find a page and **Alt 1-9** for the first nine numbered pages. **?** opens shortcut help outside text fields. Setup controls Home programme title/start/length/current week, focus duration (default 60 minutes, adjustable 1-180), working hours, news/calendar visibility, news limit, shortcuts and lighting. The light stays in a cool blue-gray palette across phases.
 

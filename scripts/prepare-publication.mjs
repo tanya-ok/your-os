@@ -55,7 +55,6 @@ export function publicationPath(path) {
       )
     );
   }
-  if (path === 'docs/articles/01-adaptive-lighting.md') return true;
   if (parts.length === 2 && parts[0] === 'docs') return documents.has(parts[1]);
   if (path.startsWith('static/')) {
     if (path === 'static/bundle.js' || path.endsWith('.map')) return false;
