@@ -10,7 +10,7 @@ For Ollama, start the server with OLLAMA_NO_CLOUD=1 and select a downloaded mode
 
 ## Prepare, inspect and send
 
-In AI Agent enable local requests, select only the necessary project notes or eligible reviewed claims from the three vaults, and prepare context. A search query uses SQLite FTS5 over that selection, not embeddings. Inspect exact passages and line references. Approve each send explicitly. Changed selected files invalidate the preview before inference.
+In AI Agent enable local requests, select only the necessary project notes or eligible reviewed claims from the three vaults, and prepare context. A search query uses SQLite FTS5 over that selection. Embeddings are used only when you set PERSONAL_OS_EMBEDDING_URL (literal loopback host, exact /v1/embeddings path) and PERSONAL_OS_EMBEDDING_MODEL, enable local requests and tick Also match by meaning; the query and selected passages then go to that local embedding server and the preview marks how each source matched. Inspect exact passages and line references. Approve each send explicitly. Changed selected files invalidate the preview before inference.
 
 Replies are suggestions. They do not execute tools or edit files. Conversations remain in page memory unless you explicitly export Markdown or save a session record. Saved sessions are excluded from retrieval. Library metadata overviews use an empty note scope and exclude your personal notes; see [Library](library-local-summary.md).
 

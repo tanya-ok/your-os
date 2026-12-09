@@ -25,7 +25,7 @@ The strongest demo story is now **Senior IT specialist of everything → beginne
 | Library | Reading collection with context | Six resource formats, source-backed metadata, editable genres and personal notes, a Markdown shelf record; Dictionary of Logic reference with an independent title card | Source metadata is optional and incomplete; personal corrections are preserved. Not a library-account sync |
 | Three vaults | Operational notes separate from person and agent guidance | Main Vault, Person-self-model, AI-Model in Setup and explicit AI selection | Generic roles retained; private assistant identity is outside this distribution |
 | Calendar/news | Daily context from sources plus editable local events | Google/ICS, RSS/Atom, selected native Apple snapshots; management in Setup | Local events editable; external events read-only |
-| Retrieval | Sources must support an agent's answer | SQLite FTS5/BM25, bounded note selection, vault/path/line references and freshness checks | Real database and retrieval; not semantic/vector hybrid search |
+| Retrieval | Sources must support an agent's answer | SQLite FTS5/BM25, bounded note selection, vault/path/line references and freshness checks | Real database and retrieval; hybrid keyword and vector fusion only as an opt-in with a local embedding server |
 | Review/export | Readable notes and useful handoff | Form-based weekly review writes Markdown; AI context/conversation default to `.md`; raw JSON collapsed | Human-facing export improved; JSON retained for lossless session restoration |
 
 ### Gaps worth addressing before expanding the demo
@@ -34,7 +34,7 @@ The strongest demo story is now **Senior IT specialist of everything → beginne
 2. **Portable records need a deliberate contract.** Done: page state is now Markdown under `Records/` and `Settings/`, defined in `docs/storage-contract.md`. A next step is splitting large collection records, such as decisions or the Library shelf, into one file per item for easier reading in Obsidian.
 3. **Keep dates honest.** Home counts programme weeks from its own start; Career/Learning use ISO weeks. A page held open across midnight needs its day/date refreshed. The current dated history is retained after reopening; this review does not claim that every form rolls forward automatically while open.
 4. **Don't confuse a connection form with account validation.** Google is an iCal feed, not OAuth or write-back. Real native Apple permissions and account reads still need testing on the target Mac. The demo must state this clearly.
-5. **Keep future features visibly separate.** Work's extra professional tools, vector retrieval and a universal record exporter are absent. They should be named decisions, not implied capabilities.
+5. **Keep future features visibly separate.** Work's extra professional tools, whole-vault vector indexing and a universal record exporter are absent. They should be named decisions, not implied capabilities.
 
 ## Setup: one place, six sections
 

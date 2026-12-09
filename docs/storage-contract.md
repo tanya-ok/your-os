@@ -148,7 +148,7 @@ The current storage column is **checked**. Proposed destinations and behavior ar
 
 ## RAG contract
 
-**checked:** Current retrieval is SQLite FTS5/BM25, not semantic embeddings (`lib/retrieval.js:145`, `:187`). Context selection is restricted to supported files and checked for freshness (`lib/agent.js:206`, `:321`). New `Records/`, model candidates and acceptance paths are outside the current implementation's read/write scope. This document does not broaden that scope.
+**checked:** Current retrieval is SQLite FTS5/BM25, not semantic embeddings (`lib/retrieval.js:145`, `:187`). Context selection is restricted to supported files and checked for freshness (`lib/agent.js:206`, `:321`). New `Records/`, model candidates and acceptance paths are outside the current implementation's read/write scope. This document does not broaden that scope. Later addition: an opt-in hybrid mode caches embedding vectors of selected passages in the same private retrieval database (`vectors` table in `lib/retrieval.js`); they are rebuildable technical state, not records.
 
 **assumed:** Step 2 adds a narrowly allowlisted storage adapter and selected-record context support; step 3 adds reviewed-claim support. No arbitrary recursive vault ingestion is introduced. The index is built from canonical Markdown, including the canonical Data section and user Notes, not from legacy `local_state`. The new adapter may use a separate parser for managed records; it must preserve the stable existing task parser.
 
