@@ -39,7 +39,7 @@ test('note and model content never renders active HTML or unsafe links', () => {
       onProject: () => {},
     })
   );
-  assert.doesNotMatch(output, /<script>|href="javascript:/);
+  assert.doesNotMatch(output, /<script\b|href="javascript:/i);
   assert.match(output, /&lt;script&gt;/);
   assert.match(output, /href="https:\/\/example.org\/"/);
   assert.match(output, /<button.*A project<\/button>/);

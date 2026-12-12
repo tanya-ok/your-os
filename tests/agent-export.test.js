@@ -116,7 +116,7 @@ test('readable preview renders safe source cards with exact data in collapsed au
     assert.match(html, /<details class="agent-note-original">/);
     assert.match(html, /title: Garden/);
     assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
-    assert.doesNotMatch(html, /<script>/);
+    assert.doesNotMatch(html, /<script\b/i);
     assert.ok(html.includes(locale === 'ru' ? 'Ваш запрос' : 'Your request'));
   }
   const panel = renderToStaticMarkup(React.createElement(loaded.exports.default, { locale: 'en' }));
