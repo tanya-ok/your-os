@@ -250,6 +250,9 @@ export function createApp({
   app.get('/api/agent/providers', async (c) => c.json((await context()).agent.providers()));
   app.post('/api/agent/context', async (c) => {
     const body = await readJson(c.req.raw);
+    // Semantic retrieval sends passages to a local model server, so it needs the same opt-in as chat.
+    if (body?.semantic === true && !(await profile.read()).agent.enabled)
+      throw new ApiError('Enable agent requests in this workspace first', 403);
     return c.json(await (await context()).agent.context(body));
   });
   app.post('/api/agent/chat', async (c) => {

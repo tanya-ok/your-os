@@ -20,7 +20,7 @@ Records are Markdown. A save writes the canonical `.md` file in the Main Vault b
 
 Main Vault, Person-self-model and AI-Model use only explicitly configured roots (`VAULT_PATH`, `PERSON_SELF_MODEL_PATH`, `AI_MODEL_PATH`); never search for other vaults. Model vaults hold reviewed observations: a candidate in `_inbox/` cites hashed source notes and stays out of retrieval until a person accepts, defers or rejects it on the Review page. Acceptance writes a review to `Reviews/` and the claim to `Accepted/`; only an accepted claim with a matching human review can be selected as agent context. An agent cannot draft or accept candidates. Model vault writes need `ALLOW_MODEL_VAULT_WRITES=true` outside the demo.
 
-An agent query runs local SQLite FTS5 keyword retrieval over the selected notes and records only, with vault, path and line references in the preview. It is not embeddings, semantic search or a memory of the person. Every provider send needs fresh context and explicit consent.
+An agent query runs local SQLite FTS5 keyword retrieval over the selected notes and records only, with vault, path and line references in the preview. Matching by meaning is optional, off by default and uses only a local embedding server on a loopback address. Retrieval is not a memory of the person. Every provider send needs fresh context and explicit consent.
 
 Work keeps independent Start/End of the working day and a separate focus timer. Do not add project or company names or a required project link to the timer. Start, end, duration, session history and the daily work log are Markdown records. Consider timezone, midnight and DST transitions.
 

@@ -131,6 +131,8 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
   const [includeReview, setIncludeReview] = useState(false);
   const [instruction, setInstruction] = useState('');
   const [query, setQuery] = useState(isDemo ? 'garden observation listening' : '');
+  const [semanticSearch, setSemanticSearch] = useState({ configured: false });
+  const [semantic, setSemantic] = useState(false);
   const [context, setContext] = useState(null);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
@@ -152,6 +154,7 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
         setRecordCatalog(catalog.vaults.find((vault) => vault.id === 'main')?.records || []);
         if (!active) return;
         setProviders(data.providers);
+        setSemanticSearch(data.semanticSearch || { configured: false });
         setEnabled(profile.agent.enabled);
         setModel(data.providers.find((item) => item.id === 'local')?.model || '');
       })
@@ -227,6 +230,9 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
         includeReview,
         instruction,
         query,
+        ...(semantic && enabled && semanticSearch.configured && query.trim()
+          ? { semantic: true }
+          : {}),
       });
       setContext(data);
       setConsent(false);
@@ -621,6 +627,36 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
               )}
             </small>
           </label>
+          {semanticSearch.configured && (
+            <label className="agent-checkbox">
+              <input
+                type="checkbox"
+                checked={semantic && enabled}
+                disabled={!enabled}
+                onChange={(event) => {
+                  setSemantic(event.target.checked);
+                  invalidate();
+                }}
+              />
+              <span>
+                {tr(
+                  'Also match by meaning (local embeddings)',
+                  'Искать также по смыслу (локальные эмбеддинги)'
+                )}
+                <small>
+                  {enabled
+                    ? tr(
+                        `Sends the query and passages of checked notes to your local embedding server (${semanticSearch.model}). Nothing leaves this computer.`,
+                        `Запрос и фрагменты отмеченных заметок отправляются на ваш локальный сервер эмбеддингов (${semanticSearch.model}). Данные не покидают этот компьютер.`
+                      )
+                    : tr(
+                        'Enable local agent requests first.',
+                        'Сначала включите локальные запросы агента.'
+                      )}
+                </small>
+              </span>
+            </label>
+          )}
           <label className="agent-label">
             {tr('What should the agent help with?', 'С чем должен помочь агент?')}
             <textarea
@@ -649,7 +685,12 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
           <h2>{tr('2. Review and take it with you', '2. Проверьте и перенесите')}</h2>
           {context.retrieval && (
             <div className="agent-retrieval">
-              <strong>{tr('Retrieved sources', 'Найденные источники')} · SQLite FTS5</strong>
+              <strong>
+                {tr('Retrieved sources', 'Найденные источники')} ·{' '}
+                {context.retrieval.embeddingModel
+                  ? `SQLite FTS5 + ${tr('local embeddings', 'локальные эмбеддинги')} (${context.retrieval.embeddingModel})`
+                  : 'SQLite FTS5'}
+              </strong>
               <p>
                 {context.retrieval.indexedNotes} {tr('notes indexed', 'заметок в индексе')} ·{' '}
                 {context.retrieval.sources.length} {tr('passages found', 'фрагментов найдено')}
@@ -659,6 +700,14 @@ export default function AgentPanel({ workspace, locale, isDemo = false }) {
                   {context.retrieval.sources.map((source) => (
                     <li key={`${source.vault}:${source.path}:${source.startLine}`}>
                       {source.vault} · {source.path} · {source.startLine}-{source.endLine}
+                      {source.match &&
+                        ` · ${
+                          {
+                            keyword: tr('keyword', 'слова'),
+                            semantic: tr('meaning', 'смысл'),
+                            both: tr('keyword + meaning', 'слова + смысл'),
+                          }[source.match]
+                        }`}
                     </li>
                   ))}
                 </ul>

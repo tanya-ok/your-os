@@ -9,6 +9,11 @@ PORT=3104
 # PERSONAL_OS_LLM_URL=http://127.0.0.1:11434/v1/chat/completions
 # PERSONAL_OS_LLM_MODEL=your-installed-model-id
 
+# Optional local embedding server for matching by meaning. Literal loopback only, exact path.
+# Off unless both are set. The application never downloads a model.
+# PERSONAL_OS_EMBEDDING_URL=http://127.0.0.1:11434/v1/embeddings
+# PERSONAL_OS_EMBEDDING_MODEL=your-installed-embedding-model-id
+
 # Cloud model providers are not enabled in this application.
 # Use a downloaded local model and configure the local daemon for offline operation.
 
