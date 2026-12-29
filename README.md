@@ -1,18 +1,22 @@
 # Personal OS
 
-AI Agent uses local models only. External model transmission and automatic anonymization are not implemented.
+A local workspace for Obsidian Markdown: plan, review and search your notes, with an optional AI agent that uses local models only.
 
-A calm, local workspace for Obsidian Markdown. Shape it around your own areas and projects, capture the next step, see connections, and review the week. Its light follows the day while your commitments stay visible.
+It runs on your own computer and keeps your notes as plain Markdown files. Shape it around your own areas and projects, capture the next step, see connections and review the week. It starts with fictional demo vaults, so you can try it without touching your own notes.
+
+This is a reference implementation maintained by one person, with limited support.
 
 Free software under Apache-2.0. No account or AI subscription needed. Bundled personal scenarios, including Career, are fictional. Library also includes one public bibliographic reference: A Dictionary of Logic by Thomas Macaulay Ferguson and Graham Priest (Oxford University Press, 2016), with an official reference and an independently drawn title card; reading statuses are illustrative. Your agent and personal identity stay yours.
 
-![Original ocean illustration](docs/site/assets/horizon.svg)
+![Main page with fictional demo data](docs/site/assets/screenshots/main.jpg)
 
 ## Run locally
 
 Requires Node.js 26 and pnpm 10.33.0.
 
 ```sh
+git clone https://github.com/tanya-ok/your-os.git
+cd your-os
 pnpm install --frozen-lockfile
 pnpm run build
 bash start-with-secrets.sh
@@ -54,7 +58,7 @@ The initial Markdown adapter has a defined layout; it does not index arbitrary v
 
 ## Bring your own model or session
 
-AI is optional and disabled by default. Application model requests use a local server only. Enable requests, inspect context and approve each send. Keep local server configuration in ignored `.env`. Configure the model daemon separately to disable its cloud features.
+AI is optional and disabled by default. Application model requests use a local server only. External model transmission and automatic anonymization are not implemented. Enable requests, inspect context and approve each send. Keep local server configuration in ignored `.env`. Configure the model daemon separately to disable its cloud features.
 
 [Agent setup and session transfer](docs/agent-workflows.md) explains local chat-completions-compatible servers and Markdown session transfer. Replies do not execute tools or edit notes. Conversations live in page memory until you export them or save them to `Records/Agent/Sessions/`, which is excluded from retrieval.
 
